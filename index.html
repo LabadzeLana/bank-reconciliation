@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- უსაფრთხოება: აკრძალულია ნებისმიერი ქსელური კავშირი, გარე შრიფტები, სურათები და სკრიპტები -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="საბანკო ამონაწერისა და საბუღალტრო ჩანაწერების შედარება — მუშაობს მხოლოდ ბრაუზერში, ინტერნეტის გარეშე.">
+  <title>შედარების ინსტრუმენტი — საბანკო ამონაწერის შედარება</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/>
+          <path d="M9 11h9M9 16h14M9 21h9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M20 20.5l2 2 4-4.5" stroke="#7dd3a8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>შედარების ინსტრუმენტი</h1>
+          <p class="subtitle">საბანკო ამონაწერისა და საბუღალტრო ჩანაწერების შედარება</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice" role="note">
+    <div class="wrap">🔒 ფაილები მუშავდება მხოლოდ თქვენს ბრაუზერში და არსად იგზავნება.</div>
+  </div>
+
+  <main class="wrap">
+    <!-- ნაბიჯი 1 -->
+    <section class="step" id="step-upload" aria-labelledby="step-upload-title">
+      <h2 id="step-upload-title"><span class="step-num">1</span> ატვირთეთ ფაილები</h2>
+      <div class="grid-2">
+        <article class="card file-card" id="card-bank" data-src="bank">
+          <h3>საბანკო ამონაწერი</h3>
+          <label class="dropzone" id="drop-bank" for="input-bank">
+            <input type="file" id="input-bank" class="visually-hidden" accept=".xlsx,.xls,.csv">
+            <svg class="dz-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="dz-main">ჩააგდეთ ფაილი აქ ან <u>აირჩიეთ კომპიუტერიდან</u></span>
+            <span class="dz-hint">.xlsx, .xls ან .csv</span>
+          </label>
+          <div class="file-loaded" id="loaded-bank" hidden>
+            <div class="file-name-row">
+              <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zm0 0v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span class="file-name" id="name-bank"></span>
+              <button type="button" class="btn btn-link" id="change-bank">შეცვლა</button>
+            </div>
+            <div class="field" id="sheet-field-bank" hidden>
+              <label for="sheet-bank">ფურცელი</label>
+              <select id="sheet-bank"></select>
+            </div>
+          </div>
+          <p class="file-error" id="error-bank" role="alert" hidden></p>
+        </article>
+
+        <article class="card file-card" id="card-book" data-src="book">
+          <h3>საბუღალტრო ექსპორტი</h3>
+          <label class="dropzone" id="drop-book" for="input-book">
+            <input type="file" id="input-book" class="visually-hidden" accept=".xlsx,.xls,.csv">
+            <svg class="dz-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="dz-main">ჩააგდეთ ფაილი აქ ან <u>აირჩიეთ კომპიუტერიდან</u></span>
+            <span class="dz-hint">.xlsx, .xls ან .csv</span>
+          </label>
+          <div class="file-loaded" id="loaded-book" hidden>
+            <div class="file-name-row">
+              <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zm0 0v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span class="file-name" id="name-book"></span>
+              <button type="button" class="btn btn-link" id="change-book">შეცვლა</button>
+            </div>
+            <div class="field" id="sheet-field-book" hidden>
+              <label for="sheet-book">ფურცელი</label>
+              <select id="sheet-book"></select>
+            </div>
+          </div>
+          <p class="file-error" id="error-book" role="alert" hidden></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ნაბიჯი 2 -->
+    <section class="step" id="step-map" aria-labelledby="step-map-title" hidden>
+      <h2 id="step-map-title"><span class="step-num">2</span> შეამოწმეთ სვეტები</h2>
+      <p class="step-help">სვეტები ავტომატურად ამოვიცანით. თუ რომელიმე არასწორია, შეცვალეთ ჩამოსაშლელ სიაში.</p>
+      <div class="grid-2">
+        <article class="card map-card" id="map-bank" hidden>
+          <h3>საბანკო ამონაწერი</h3>
+          <div class="map-body" id="map-body-bank"></div>
+        </article>
+        <article class="card map-card" id="map-book" hidden>
+          <h3>საბუღალტრო ექსპორტი</h3>
+          <div class="map-body" id="map-body-book"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ნაბიჯი 3 -->
+    <section class="step" id="step-settings" aria-labelledby="step-settings-title" hidden>
+      <h2 id="step-settings-title"><span class="step-num">3</span> შედარების პარამეტრები</h2>
+      <div class="card settings-card">
+        <div class="settings-row">
+          <div class="field field-inline">
+            <label for="tol-days">თარიღის დაშვება (± დღე)</label>
+            <input type="number" id="tol-days" min="0" max="60" step="1" value="3" inputmode="numeric">
+          </div>
+          <div class="field field-inline">
+            <label for="tol-amount">თანხის დაშვება (₾)</label>
+            <input type="number" id="tol-amount" min="0" step="0.01" value="0.00" inputmode="decimal">
+          </div>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-compare" disabled>შედარება</button>
+        </div>
+        <p class="settings-help" id="compare-help">ჩანაწერები დაწყვილდება, თუ თანხა და მიმართულება ემთხვევა, ხოლო თარიღებს შორის სხვაობა დაშვებულ ფარგლებშია.</p>
+      </div>
+    </section>
+
+    <!-- შედეგები -->
+    <section class="step" id="step-results" aria-labelledby="step-results-title" hidden>
+      <div class="results-head">
+        <h2 id="step-results-title"><span class="step-num">4</span> შედეგი</h2>
+        <div class="results-actions">
+          <button type="button" class="btn btn-primary" id="btn-export">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            ჩამოტვირთე შედეგი Excel-ში
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-reset">თავიდან დაწყება</button>
+        </div>
+      </div>
+
+      <div id="check-banner"></div>
+      <div class="summary-grid" id="summary"></div>
+
+      <div class="tabs card">
+        <div class="tablist" role="tablist" aria-label="შედეგის ცხრილები" id="tablist">
+          <button type="button" role="tab" id="tab-disc" aria-selected="true" tabindex="0">სხვაობები <span class="tab-count" id="count-disc">0</span></button>
+          <button type="button" role="tab" id="tab-pairs" aria-selected="false" tabindex="-1">დაწყვილებული <span class="tab-count" id="count-pairs">0</span></button>
+        </div>
+        <div role="tabpanel" id="panel-disc" aria-labelledby="tab-disc">
+          <div class="panel-inner">
+            <div class="filters" id="filters" role="group" aria-label="კატეგორიის ფილტრი"></div>
+            <div id="disc-table-wrap"></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-pairs" aria-labelledby="tab-pairs" hidden>
+          <div class="panel-inner">
+            <p class="panel-help"><span class="swatch swatch-date"></span> მონიშნულია წყვილები, რომელთა თარიღი განსხვავდება (ეს შეცდომა არ არის).</p>
+            <div id="pairs-table-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">მუშაობს ინტერნეტის გარეშე · მონაცემები არ ინახება · გვერდის დახურვისას ყველაფერი იშლება</div>
+  </footer>
+
+  <div class="visually-hidden" role="status" id="sr-status"></div>
+
+  <script src="lib/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
